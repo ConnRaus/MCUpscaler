@@ -53,6 +53,21 @@ generation. The MCUpscaler section of the F3 screen shows what is running.
 The release jar is built on **Windows**; it contains the Windows natives it builds and the committed macOS dylib in
 `prebuilt/natives/`.
 
+On macOS, the wrapper scripts check the toolchain and build:
+
+```
+./build.sh                      # installs openjdk@25 via Homebrew if needed, checks Xcode CLT, then builds
+./build.sh --skip-deps          # build only; fail if Java 25 is missing
+./clean.sh                      # remove build/, .gradle/ and out/
+./clean.sh --run                # also remove the local game run directory
+./clean.sh --deps               # also remove downloaded SDKs in _deps/
+./clean.sh --all                # remove the run directory and SDKs too
+```
+
+`./build.sh` passes extra arguments to Gradle (for example `./build.sh --info`).
+
+Or use Gradle directly:
+
 ```
 ./gradlew build                 # jar in build/libs
 ./gradlew deployToInstance -Pinstance_mods_dir=<mods folder>
