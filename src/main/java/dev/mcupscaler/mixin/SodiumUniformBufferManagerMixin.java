@@ -14,9 +14,9 @@ public abstract class SodiumUniformBufferManagerMixin {
 		method = "update",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/UniformBufferManager$GlobalUniforms;<init>(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;FFFFFFFFFFFFFI)V"
+			target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/UniformBufferManager$GlobalUniforms;<init>(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;FFFFFFFFFFFFFFFFI)V"
 		),
-		index = 15,
+		index = 18,
 		require = 0
 	)
 	private int mcupscaler$encodeLodScale(int useRgss) {

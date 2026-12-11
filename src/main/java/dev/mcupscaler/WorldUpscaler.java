@@ -14,6 +14,7 @@ import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.Projection;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -943,7 +944,7 @@ public final class WorldUpscaler {
 	private static void upscaleBilinear(RenderTarget source, RenderTarget destination) {
 		try (RenderPass pass = RenderSystem.getDevice()
 			.createCommandEncoder()
-			.createRenderPass(() -> "Upscaler bilinear upscale", destination.getColorTextureView(), Optional.empty())) {
+			.createRenderPass(() -> "Upscaler bilinear upscale", RenderPassLayouts.COLOR_ONLY, destination.getColorTextureView(), Optional.empty())) {
 			McCompat.setupBlit(pass, source.getColorTextureView());
 			pass.draw(3, 1, 0, 0);
 		}

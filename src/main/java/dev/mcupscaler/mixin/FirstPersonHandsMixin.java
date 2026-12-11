@@ -34,7 +34,7 @@ public abstract class FirstPersonHandsMixin {
 	}
 
 	// The bare arm (also the arms holding a map).
-	@Inject(method = "renderPlayerHand", at = @At("HEAD"), require = 0)
+	@Inject(method = "submitPlayerHand", at = @At("HEAD"), require = 0)
 	private void mcupscaler$armPose(PoseStack poseStack, SubmitNodeCollector collector, int light, HumanoidArm arm, PlayerRenderState playerState,
 		CallbackInfo ci) {
 		WorldUpscaler.armSubmitted(arm == HumanoidArm.RIGHT, poseStack.last().pose(), RenderSystem.getModelViewStack());

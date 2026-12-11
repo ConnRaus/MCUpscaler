@@ -1,4 +1,4 @@
-# MCUpscaler for Minecraft (Fabric 26.3, Vulkan)
+# MCUpscaler for Minecraft (Fabric 26.4, Vulkan)
 
 DLSS, FSR 3.1, and MetalFX upscaling and frame generation for Minecraft's Vulkan renderer on Windows and macOS. 
 
@@ -20,8 +20,8 @@ The release jar works for both Windows and MacOS. Download it from
 
 ## Requirements
 
-- Minecraft 26.3 with the **Vulkan** graphics backend (Video Settings → Graphics API → Prefer
-  Vulkan), Fabric Loader 0.19.5+, Fabric API, Java 25.
+- Minecraft 26.4 with the **Vulkan** graphics backend (Video Settings → Graphics API → Prefer
+  Vulkan), Fabric Loader 0.20.0+, Fabric API, Java 25.
 - Windows 10/11 x64, or macOS 13+.
 
 Optional:
@@ -53,6 +53,21 @@ generation. The MCUpscaler section of the F3 screen shows what is running.
 The release jar is built on **Windows**; it contains the Windows natives it builds and the committed macOS dylib in
 `prebuilt/natives/`.
 
+On macOS, the wrapper scripts check the toolchain and build:
+
+```
+./build.sh                      # installs openjdk@25 via Homebrew if needed, checks Xcode CLT, then builds
+./build.sh --skip-deps          # build only; fail if Java 25 is missing
+./clean.sh                      # remove build/, .gradle/ and out/
+./clean.sh --run                # also remove the local game run directory
+./clean.sh --deps               # also remove downloaded SDKs in _deps/
+./clean.sh --all                # remove the run directory and SDKs too
+```
+
+`./build.sh` passes extra arguments to Gradle (for example `./build.sh --info`).
+
+Or use Gradle directly:
+
 ```
 ./gradlew build                 # jar in build/libs
 ./gradlew deployToInstance -Pinstance_mods_dir=<mods folder>
@@ -64,7 +79,8 @@ the AMD FidelityFX SDK 1.1.4 (`_deps/ffx-sdk`) and Vulkan-Headers 1.4.365 (`_dep
 `FFX_SDK` / `VULKAN_HEADERS` pointing at them. `tools\fetch_deps.bat` (or `tools/fetch_deps.sh`) downloads all three
 from their publishers; none of them are in this repository.
 
-**macOS** needs Xcode's command line tools (`xcode-select --install`); the build compiles
+**macOS** needs Java 25 and Xcode's command line tools (`xcode-select --install`); `./build.sh` installs Java 25 with
+Homebrew if needed. The build compiles
 `src/native/mac/metalfx_bridge.m` into a universal `libmetalfx_bridge.dylib`. A jar built on a Mac has no Windows
 natives, so DLSS and FSR are unavailable in it on Windows. After changing the bridge, copy
 `build/native/natives/libmetalfx_bridge.dylib` to `prebuilt/natives/` so Windows builds pick it up.
