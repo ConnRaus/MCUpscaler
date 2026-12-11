@@ -64,7 +64,8 @@ the AMD FidelityFX SDK 1.1.4 (`_deps/ffx-sdk`) and Vulkan-Headers 1.4.365 (`_dep
 `FFX_SDK` / `VULKAN_HEADERS` pointing at them. `tools\fetch_deps.bat` (or `tools/fetch_deps.sh`) downloads all three
 from their publishers; none of them are in this repository.
 
-**macOS** needs Xcode's command line tools (`xcode-select --install`); the build compiles
+**macOS** needs Java 25 and Xcode's command line tools (`xcode-select --install`); `./build.sh` installs Java 25 with
+Homebrew if needed. The build compiles
 `src/native/mac/metalfx_bridge.m` into a universal `libmetalfx_bridge.dylib`. A jar built on a Mac has no Windows
 natives, so DLSS and FSR are unavailable in it on Windows. After changing the bridge, copy
 `build/native/natives/libmetalfx_bridge.dylib` to `prebuilt/natives/` so Windows builds pick it up.
