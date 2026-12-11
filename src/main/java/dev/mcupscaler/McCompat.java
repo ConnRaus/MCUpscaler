@@ -14,7 +14,7 @@ import com.mojang.renderpearl.frontend.FrontendGpuDevice;
 import dev.mcupscaler.mixin.CommandEncoderAccessor;
 import dev.mcupscaler.mixin.GpuDeviceAccessor;
 import net.minecraft.client.renderer.DebugCrosshairRenderer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import org.jspecify.annotations.Nullable;
 
@@ -48,7 +48,7 @@ final class McCompat {
 
 	/** Sets up {@code pass} to draw {@code source}, bilinear filtered, with a fullscreen triangle. */
 	static void setupBlit(RenderPass pass, GpuTextureView source) {
-		pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.TRACY_BLIT));
+		pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.TRACY_BLIT, pass.activeSubpass()));
 		RenderSystem.bindDefaultUniforms(pass);
 		pass.setUniform("InSampler", source, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
 	}

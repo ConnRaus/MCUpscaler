@@ -4,11 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.components.debug.DebugGroups;
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jspecify.annotations.Nullable;
@@ -18,10 +22,11 @@ import org.jspecify.annotations.Nullable;
  * every platform (the backends only supply the numbers); Reflex only where it is supported.
  */
 public class UpscalerDebugEntry implements DebugScreenEntry {
-	public static final Identifier ID = Identifier.fromNamespaceAndPath(UpscalerMod.MOD_ID, "status");
+	public static final ResourceKey<DebugScreenEntry> ID = ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY,
+		Identifier.fromNamespaceAndPath(UpscalerMod.MOD_ID, "status"));
 
 	public static void register() {
-		DebugScreenEntries.register(ID, new UpscalerDebugEntry());
+		Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, ID, new UpscalerDebugEntry());
 	}
 
 	/** New F3 entries start hidden: show this one once, then leave it to the player (F3 debug options). */
@@ -43,7 +48,7 @@ public class UpscalerDebugEntry implements DebugScreenEntry {
 		List<String> lines = new ArrayList<>();
 		if (WorldUpscaler.needsVulkan()) {
 			lines.add("Upscaler: off, needs the Vulkan graphics backend");
-			displayer.addToGroup(ID, lines);
+			displayer.addToGroup(DebugGroups.MISC, lines);
 			return;
 		}
 		var main = minecraft.gameRenderer.mainRenderTarget();
@@ -72,7 +77,7 @@ public class UpscalerDebugEntry implements DebugScreenEntry {
 		if (Platform.WINDOWS && Reflex.isSupported()) {
 			lines.add(Reflex.statusLine());
 		}
-		displayer.addToGroup(ID, lines);
+		displayer.addToGroup(DebugGroups.MISC, lines);
 	}
 
 	/** For example "Frame gen (DLSS): 60r/60g/120t" (rendered, generated, total FPS). */

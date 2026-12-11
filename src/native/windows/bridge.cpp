@@ -346,7 +346,7 @@ EXPORT int dlss_init(uint64_t instance, uint64_t physicalDevice, uint64_t device
     common.PathListInfo.Path = paths;
     common.PathListInfo.Length = 1;
     common.LoggingInfo.MinimumLoggingLevel = logging ? NVSDK_NGX_LOGGING_LEVEL_ON : NVSDK_NGX_LOGGING_LEVEL_OFF;
-    NVSDK_NGX_Result r = NVSDK_NGX_VULKAN_Init_with_ProjectID(kProjectId, NVSDK_NGX_ENGINE_TYPE_CUSTOM, "26.3", dataDir,
+    NVSDK_NGX_Result r = NVSDK_NGX_VULKAN_Init_with_ProjectID(kProjectId, NVSDK_NGX_ENGINE_TYPE_CUSTOM, "26.4", dataDir,
         gInstance, gPhysical, gDevice, gGipa, gGdpa, &common);
     if (NVSDK_NGX_FAILED(r)) {
         setError("NVSDK_NGX_VULKAN_Init failed: 0x%08x (not an NVIDIA RTX GPU, or the driver is too old)", r);

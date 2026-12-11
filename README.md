@@ -1,4 +1,4 @@
-# MCUpscaler for Minecraft (Fabric 26.3, Vulkan)
+# MCUpscaler for Minecraft (Fabric 26.4, Vulkan)
 
 DLSS, FSR 3.1, and MetalFX upscaling and frame generation for Minecraft's Vulkan renderer on Windows and macOS. 
 
@@ -20,8 +20,8 @@ The release jar works for both Windows and MacOS. Download it from
 
 ## Requirements
 
-- Minecraft 26.3 with the **Vulkan** graphics backend (Video Settings → Graphics API → Prefer
-  Vulkan), Fabric Loader 0.19.5+, Fabric API, Java 25.
+- Minecraft 26.4 with the **Vulkan** graphics backend (Video Settings → Graphics API → Prefer
+  Vulkan), Fabric Loader 0.20.0+, Fabric API, Java 25.
 - Windows 10/11 x64, or macOS 13+.
 
 Optional:
